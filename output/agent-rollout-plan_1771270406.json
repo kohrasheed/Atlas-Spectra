@@ -1,0 +1,29 @@
+{
+  "generated_at": "2026-02-16T19:33:26.302756+00:00",
+  "total_systems": 1,
+  "deployment_strategy": "progressive_wave",
+  "waves": [
+    {
+      "wave": 1,
+      "label": "critical",
+      "systems": []
+    },
+    {
+      "wave": 2,
+      "label": "high",
+      "systems": []
+    },
+    {
+      "wave": 3,
+      "label": "medium",
+      "systems": [
+        "DEV-001"
+      ]
+    },
+    {
+      "wave": 4,
+      "label": "low",
+      "systems": []
+    }
+  ]
+}

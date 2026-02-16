@@ -110,7 +110,12 @@ def consolidate(endpoints: list[Endpoint], scan_dir: str | Path) -> dict:
         for file in sorted(scan_path.glob("*.json")):
             all_rows.extend(read_masscan_json(file))
 
-    services_by_ip = _extract_open_services(all_rows)
+    return consolidate_from_records(endpoints, all_rows)
+
+
+def consolidate_from_records(endpoints: list[Endpoint], scan_records: list[dict]) -> dict:
+    """Consolidate endpoints with scan records directly (for live scanning)."""
+    services_by_ip = _extract_open_services(scan_records)
 
     systems: list[dict] = []
     reachable = 0

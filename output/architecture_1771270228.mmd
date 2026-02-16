@@ -1,0 +1,6 @@
+flowchart LR
+  controller[Agent Control Plane]
+  subgraph env_dev[dev]
+    sys_DEV_001[codespace-devcontainer\n127.0.0.1]
+    controller -->|agent| sys_DEV_001
+  end

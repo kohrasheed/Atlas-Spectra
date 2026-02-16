@@ -12,20 +12,42 @@ Use only on assets you own or are explicitly authorized to test.
 ## Requirements
 
 - Python 3.10+
+- **For live scanning:** nmap or masscan installed and in PATH
 
 ## Quick Start
 
-Run from the repository root:
+### Using existing scan files
 
 ```bash
-python3 app.py \
-  --inventory examples/inventory.csv \
-  --scan-dir examples/scans \
-  --out-plan output/agent-rollout-plan.json \
-  --out-json output/consolidated-report.json \
-  --out-diagram output/architecture.mmd \
-  --out-summary output/summary.md
+python app.py --inventory examples/inventory.csv --scan-dir examples/scans
 ```
+
+### Live scanning with nmap (recommended)
+
+```bash
+python app.py --inventory examples/inventory.csv --live-scan --scanner nmap --ports "22,80,443,8080"
+```
+
+### Live scanning with masscan
+
+```bash
+python app.py --inventory examples/inventory.csv --live-scan --scanner masscan --ports "1-1024" --rate 1000
+```
+
+## CLI Options
+
+| Option | Description |
+|--------|-------------|
+| `--inventory` | Path to CSV inventory (required) |
+| `--scan-dir` | Directory with scan JSON files (required if not using --live-scan) |
+| `--live-scan` | Run live network scan instead of reading files |
+| `--scanner` | Scanner to use: `nmap` or `masscan` (default: nmap) |
+| `--ports` | Port range to scan (default: 1-1024). Examples: `22,80,443` or `1-65535` |
+| `--rate` | Packets per second for masscan (default: 1000) |
+| `--out-json` | Output path for consolidated JSON report |
+| `--out-plan` | Output path for rollout plan JSON |
+| `--out-diagram` | Output path for Mermaid diagram |
+| `--out-summary` | Output path for Markdown summary |
 
 ## Inputs
 
@@ -76,7 +98,8 @@ The command generates:
 │   ├── diagram.py
 │   ├── io_utils.py
 │   ├── models.py
-│   └── planner.py
+│   ├── planner.py
+│   └── scanner.py
 ├── examples/
 │   ├── inventory.csv
 │   └── scans/

@@ -7,6 +7,13 @@ import pytest
 from pathlib import Path
 
 
+def find_file_with_pattern(directory: Path, prefix: str, suffix: str) -> Path | None:
+    """Find a file matching prefix_*suffix pattern (for epoch timestamps)."""
+    pattern = f"{prefix}_*{suffix}"
+    matches = list(directory.glob(pattern))
+    return matches[0] if matches else None
+
+
 class TestCLI:
     """Integration tests for the CLI."""
 
@@ -45,21 +52,28 @@ sys-002,server2,10.0.1.2,dev,team-b,low""")
         )
         
         assert result.returncode == 0
-        assert (out_dir / "plan.json").exists()
-        assert (out_dir / "report.json").exists()
-        assert (out_dir / "arch.mmd").exists()
-        assert (out_dir / "summary.md").exists()
+        # Files have epoch timestamps appended
+        assert find_file_with_pattern(out_dir, "plan", ".json") is not None
+        assert find_file_with_pattern(out_dir, "report", ".json") is not None
+        assert find_file_with_pattern(out_dir, "arch", ".mmd") is not None
+        assert find_file_with_pattern(out_dir, "summary", ".md") is not None
 
     def test_missing_required_argument_fails(self, tmp_path):
-        """CLI fails when required argument is missing."""
+        """CLI fails when required scan source is missing."""
+        # Create valid inventory file first
+        inventory = tmp_path / "inventory.csv"
+        inventory.write_text("""system_id,hostname,ip,environment,owner,criticality
+sys-001,server1,10.0.1.1,prod,team-a,critical""")
+        
         result = subprocess.run(
-            [sys.executable, "-m", "atlas_spectra.cli", "--inventory", "missing.csv"],
+            [sys.executable, "-m", "atlas_spectra.cli", "--inventory", str(inventory)],
             capture_output=True,
             text=True,
         )
         
         assert result.returncode != 0
-        assert "scan-dir" in result.stderr.lower() or "required" in result.stderr.lower()
+        # Either scan-dir or live-scan is required
+        assert "scan-dir" in result.stderr.lower() or "live-scan" in result.stderr.lower()
 
     def test_invalid_inventory_file_fails(self, tmp_path):
         """CLI fails with invalid inventory file."""
@@ -118,20 +132,24 @@ sys-001,server1,10.0.1.1,prod,team-a,critical""")
         scan_dir.mkdir()
         
         out_dir = tmp_path / "output"
-        plan_file = out_dir / "plan.json"
+        out_dir.mkdir()
         
         subprocess.run(
             [
                 sys.executable, "-m", "atlas_spectra.cli",
                 "--inventory", str(inventory),
                 "--scan-dir", str(scan_dir),
-                "--out-plan", str(plan_file),
+                "--out-plan", str(out_dir / "plan.json"),
                 "--out-json", str(out_dir / "report.json"),
                 "--out-diagram", str(out_dir / "arch.mmd"),
                 "--out-summary", str(out_dir / "summary.md"),
             ],
             capture_output=True,
         )
+        
+        # Find the plan file with epoch timestamp
+        plan_file = find_file_with_pattern(out_dir, "plan", ".json")
+        assert plan_file is not None, "Plan file not found"
         
         plan = json.loads(plan_file.read_text())
         

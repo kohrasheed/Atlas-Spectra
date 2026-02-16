@@ -5,10 +5,11 @@ import sys
 import time
 from pathlib import Path
 
-from .consolidator import consolidate, to_graph_format
+from .consolidator import consolidate, consolidate_from_records, to_graph_format
 from .diagram import to_mermaid, to_summary_markdown
 from .io_utils import read_inventory, write_json, write_text, ValidationError
 from .planner import build_agent_rollout_plan
+from .scanner import run_scan, save_scan_results, check_scanner_availability, ScannerError
 
 
 def _add_epoch_to_filename(filepath: str, epoch: int) -> str:
@@ -32,8 +33,29 @@ def _build_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument(
         "--scan-dir",
-        required=True,
-        help="Directory containing masscan JSON output files (authorized scope only)",
+        help="Directory containing masscan/nmap JSON output files (required if not using --live-scan)",
+    )
+    parser.add_argument(
+        "--live-scan",
+        action="store_true",
+        help="Run live network scan on inventory systems instead of reading from files",
+    )
+    parser.add_argument(
+        "--scanner",
+        choices=["nmap", "masscan"],
+        default="nmap",
+        help="Scanner to use for live scanning (default: nmap)",
+    )
+    parser.add_argument(
+        "--ports",
+        default="1-1024",
+        help="Port range to scan (default: 1-1024). Examples: '22,80,443' or '1-65535'",
+    )
+    parser.add_argument(
+        "--rate",
+        type=int,
+        default=1000,
+        help="Packets per second for masscan (default: 1000)",
     )
     parser.add_argument(
         "--out-json",
@@ -73,13 +95,19 @@ def main() -> int:
         _error(f"Inventory file not found: {args.inventory}")
         return 1
     
-    scan_dir_path = Path(args.scan_dir)
-    if not scan_dir_path.exists():
-        _error(f"Scan directory not found: {args.scan_dir}")
+    # Validate scan source
+    if not args.live_scan and not args.scan_dir:
+        _error("Either --scan-dir or --live-scan is required")
         return 1
-    if not scan_dir_path.is_dir():
-        _error(f"Scan path is not a directory: {args.scan_dir}")
-        return 1
+    
+    if not args.live_scan:
+        scan_dir_path = Path(args.scan_dir)
+        if not scan_dir_path.exists():
+            _error(f"Scan directory not found: {args.scan_dir}")
+            return 1
+        if not scan_dir_path.is_dir():
+            _error(f"Scan path is not a directory: {args.scan_dir}")
+            return 1
 
     try:
         endpoints = read_inventory(args.inventory)
@@ -94,9 +122,46 @@ def main() -> int:
         _error("Inventory is empty - no systems to process")
         return 1
 
+    # Handle live scanning
+    scan_records = None
+    if args.live_scan:
+        # Check scanner availability
+        available = check_scanner_availability()
+        if not available.get(args.scanner):
+            _error(f"{args.scanner} is not installed or not in PATH")
+            return 1
+        
+        print(f"Running {args.scanner} scan on {len(endpoints)} systems...")
+        print(f"Ports: {args.ports}")
+        
+        try:
+            scan_records = run_scan(
+                endpoints,
+                scanner=args.scanner,
+                ports=args.ports,
+                rate=args.rate,
+            )
+            print(f"Scan complete. Found {len(scan_records)} hosts with open ports.")
+            
+            # Save scan results
+            output_dir = Path(args.out_json).parent
+            scan_file = save_scan_results(scan_records, output_dir)
+            print(f"Scan results saved: {scan_file}")
+            
+        except ScannerError as e:
+            _error(str(e))
+            return 1
+
     try:
         rollout_plan = build_agent_rollout_plan(endpoints)
-        consolidated = consolidate(endpoints, args.scan_dir)
+        
+        if scan_records is not None:
+            # Use live scan results
+            consolidated = consolidate_from_records(endpoints, scan_records)
+        else:
+            # Use scan files from directory
+            consolidated = consolidate(endpoints, args.scan_dir)
+            
     except ValidationError as e:
         _error(str(e))
         return 1

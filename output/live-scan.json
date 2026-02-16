@@ -1,0 +1,31 @@
+[
+  {
+    "ip": "127.0.0.1",
+    "ports": [
+      {
+        "port": 2000,
+        "proto": "tcp",
+        "status": "open",
+        "service": "ssh"
+      },
+      {
+        "port": 2222,
+        "proto": "tcp",
+        "status": "open",
+        "service": "ssh"
+      },
+      {
+        "port": 16634,
+        "proto": "tcp",
+        "status": "open",
+        "service": "unknown"
+      },
+      {
+        "port": 16635,
+        "proto": "tcp",
+        "status": "open",
+        "service": "unknown"
+      }
+    ]
+  }
+]
