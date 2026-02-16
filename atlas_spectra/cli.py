@@ -2,12 +2,21 @@ from __future__ import annotations
 
 import argparse
 import sys
+import time
 from pathlib import Path
 
 from .consolidator import consolidate, to_graph_format
 from .diagram import to_mermaid, to_summary_markdown
 from .io_utils import read_inventory, write_json, write_text, ValidationError
 from .planner import build_agent_rollout_plan
+
+
+def _add_epoch_to_filename(filepath: str, epoch: int) -> str:
+    """Insert epoch timestamp before the file extension."""
+    path = Path(filepath)
+    stem = path.stem
+    suffix = path.suffix
+    return str(path.parent / f"{stem}_{epoch}{suffix}")
 
 
 def _build_parser() -> argparse.ArgumentParser:
@@ -101,11 +110,18 @@ def main() -> int:
     diagram = to_mermaid(consolidated)
     summary = to_summary_markdown(consolidated)
 
+    # Add epoch timestamp to output filenames
+    epoch = int(time.time())
+    out_plan = _add_epoch_to_filename(args.out_plan, epoch)
+    out_json = _add_epoch_to_filename(args.out_json, epoch)
+    out_diagram = _add_epoch_to_filename(args.out_diagram, epoch)
+    out_summary = _add_epoch_to_filename(args.out_summary, epoch)
+
     try:
-        write_json(args.out_plan, rollout_plan)
-        write_json(args.out_json, graph_output)
-        write_text(args.out_diagram, diagram)
-        write_text(args.out_summary, summary)
+        write_json(out_plan, rollout_plan)
+        write_json(out_json, graph_output)
+        write_text(out_diagram, diagram)
+        write_text(out_summary, summary)
     except OSError as e:
         _error(f"Failed to write output files: {e}")
         return 1
@@ -115,10 +131,10 @@ def main() -> int:
     print(f"Open-service systems: {consolidated['systems_with_open_services']}")
     print(f"Graph nodes: {graph_output['metadata']['nodeCount']}")
     print(f"Graph edges: {graph_output['metadata']['edgeCount']}")
-    print(f"Rollout plan: {args.out_plan}")
-    print(f"Consolidated report: {args.out_json}")
-    print(f"Architecture diagram: {args.out_diagram}")
-    print(f"Summary: {args.out_summary}")
+    print(f"Rollout plan: {out_plan}")
+    print(f"Consolidated report: {out_json}")
+    print(f"Architecture diagram: {out_diagram}")
+    print(f"Summary: {out_summary}")
 
     return 0
 

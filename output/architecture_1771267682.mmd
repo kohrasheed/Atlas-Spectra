@@ -1,0 +1,28 @@
+flowchart LR
+  controller[Agent Control Plane]
+  subgraph env_dev[dev]
+    sys_SYS_004[worker-dev-01\n10.0.3.30]
+    controller -->|agent| sys_SYS_004
+  end
+  subgraph env_prod[prod]
+    sys_SYS_001[api-prod-01\n10.0.1.10]
+    controller -->|agent| sys_SYS_001
+    svc_SYS_001_22_tcp([ssh:22/tcp])
+    sys_SYS_001 --> svc_SYS_001_22_tcp
+    svc_SYS_001_443_tcp([https:443/tcp])
+    sys_SYS_001 --> svc_SYS_001_443_tcp
+    sys_SYS_002[db-prod-01\n10.0.1.11]
+    controller -->|agent| sys_SYS_002
+    svc_SYS_002_22_tcp([ssh:22/tcp])
+    sys_SYS_002 --> svc_SYS_002_22_tcp
+    svc_SYS_002_5432_tcp([postgres:5432/tcp])
+    sys_SYS_002 --> svc_SYS_002_5432_tcp
+  end
+  subgraph env_staging[staging]
+    sys_SYS_003[web-stg-01\n10.0.2.20]
+    controller -->|agent| sys_SYS_003
+    svc_SYS_003_22_tcp([ssh:22/tcp])
+    sys_SYS_003 --> svc_SYS_003_22_tcp
+    svc_SYS_003_80_tcp([http:80/tcp])
+    sys_SYS_003 --> svc_SYS_003_80_tcp
+  end
