@@ -1,0 +1,219 @@
+{
+  "version": "0.2.0",
+  "timestamp": 1771255614860,
+  "nodes": [
+    {
+      "id": "controller",
+      "type": "custom",
+      "position": {
+        "x": 350,
+        "y": 0
+      },
+      "data": {
+        "type": "app-server",
+        "label": "Agent Control Plane",
+        "zone": "Management"
+      },
+      "measured": {
+        "width": 180,
+        "height": 82
+      }
+    },
+    {
+      "id": "1",
+      "type": "custom",
+      "position": {
+        "x": 100,
+        "y": 100
+      },
+      "data": {
+        "type": "database",
+        "label": "codespace-devcontainer",
+        "zone": "Development",
+        "ip": "127.0.0.1",
+        "environment": "dev",
+        "criticality": "medium",
+        "owner": "developer",
+        "system_id": "DEV-001"
+      },
+      "measured": {
+        "width": 150,
+        "height": 82
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "econtroller-1",
+      "source": "controller",
+      "target": "1",
+      "label": "SSH:2000",
+      "type": "smoothstep",
+      "markerEnd": {
+        "type": "arrowclosed",
+        "width": 20,
+        "height": 20
+      },
+      "style": {
+        "stroke": "#22c55e",
+        "strokeWidth": 2
+      },
+      "data": {
+        "protocol": "TCP",
+        "port": 2000,
+        "encryption": "TLS",
+        "sourceLabel": "Agent Control Plane",
+        "targetLabel": "codespace-devcontainer"
+      }
+    },
+    {
+      "id": "econtroller-1-svc1",
+      "source": "controller",
+      "target": "1",
+      "label": "SSH:2222",
+      "type": "smoothstep",
+      "markerEnd": {
+        "type": "arrowclosed",
+        "width": 20,
+        "height": 20
+      },
+      "style": {
+        "stroke": "#22c55e",
+        "strokeWidth": 1.5
+      },
+      "data": {
+        "protocol": "TCP",
+        "port": 2222,
+        "encryption": "TLS",
+        "sourceLabel": "Agent Control Plane",
+        "targetLabel": "codespace-devcontainer"
+      }
+    },
+    {
+      "id": "econtroller-1-svc2",
+      "source": "controller",
+      "target": "1",
+      "label": "HTTP:4664",
+      "type": "smoothstep",
+      "markerEnd": {
+        "type": "arrowclosed",
+        "width": 20,
+        "height": 20
+      },
+      "style": {
+        "stroke": "#ef4444",
+        "strokeWidth": 1.5
+      },
+      "data": {
+        "protocol": "TCP",
+        "port": 4664,
+        "encryption": "None",
+        "sourceLabel": "Agent Control Plane",
+        "targetLabel": "codespace-devcontainer"
+      }
+    },
+    {
+      "id": "econtroller-1-svc3",
+      "source": "controller",
+      "target": "1",
+      "label": "POSTGRES:5432",
+      "type": "smoothstep",
+      "markerEnd": {
+        "type": "arrowclosed",
+        "width": 20,
+        "height": 20
+      },
+      "style": {
+        "stroke": "#ef4444",
+        "strokeWidth": 1.5
+      },
+      "data": {
+        "protocol": "TCP",
+        "port": 5432,
+        "encryption": "None",
+        "sourceLabel": "Agent Control Plane",
+        "targetLabel": "codespace-devcontainer"
+      }
+    },
+    {
+      "id": "econtroller-1-svc4",
+      "source": "controller",
+      "target": "1",
+      "label": "HTTP:8080",
+      "type": "smoothstep",
+      "markerEnd": {
+        "type": "arrowclosed",
+        "width": 20,
+        "height": 20
+      },
+      "style": {
+        "stroke": "#ef4444",
+        "strokeWidth": 1.5
+      },
+      "data": {
+        "protocol": "TCP",
+        "port": 8080,
+        "encryption": "None",
+        "sourceLabel": "Agent Control Plane",
+        "targetLabel": "codespace-devcontainer"
+      }
+    },
+    {
+      "id": "econtroller-1-svc5",
+      "source": "controller",
+      "target": "1",
+      "label": "HTTP2:16634",
+      "type": "smoothstep",
+      "markerEnd": {
+        "type": "arrowclosed",
+        "width": 20,
+        "height": 20
+      },
+      "style": {
+        "stroke": "#ef4444",
+        "strokeWidth": 1.5
+      },
+      "data": {
+        "protocol": "TCP",
+        "port": 16634,
+        "encryption": "None",
+        "sourceLabel": "Agent Control Plane",
+        "targetLabel": "codespace-devcontainer"
+      }
+    },
+    {
+      "id": "econtroller-1-svc6",
+      "source": "controller",
+      "target": "1",
+      "label": "HTTP:16635",
+      "type": "smoothstep",
+      "markerEnd": {
+        "type": "arrowclosed",
+        "width": 20,
+        "height": 20
+      },
+      "style": {
+        "stroke": "#ef4444",
+        "strokeWidth": 1.5
+      },
+      "data": {
+        "protocol": "TCP",
+        "port": 16635,
+        "encryption": "None",
+        "sourceLabel": "Agent Control Plane",
+        "targetLabel": "codespace-devcontainer"
+      }
+    }
+  ],
+  "customComponents": [],
+  "findings": [],
+  "attackPaths": [],
+  "metadata": {
+    "nodeCount": 2,
+    "edgeCount": 7,
+    "theme": "true",
+    "totalSystems": 1,
+    "reachableSystems": 1,
+    "systemsWithOpenServices": 1
+  }
+}

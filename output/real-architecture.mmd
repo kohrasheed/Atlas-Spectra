@@ -1,0 +1,20 @@
+flowchart LR
+  controller[Agent Control Plane]
+  subgraph env_dev[dev]
+    sys_DEV_001[codespace-devcontainer\n127.0.0.1]
+    controller -->|agent| sys_DEV_001
+    svc_DEV_001_2000_tcp([ssh:2000/tcp])
+    sys_DEV_001 --> svc_DEV_001_2000_tcp
+    svc_DEV_001_2222_tcp([ssh:2222/tcp])
+    sys_DEV_001 --> svc_DEV_001_2222_tcp
+    svc_DEV_001_4664_tcp([http:4664/tcp])
+    sys_DEV_001 --> svc_DEV_001_4664_tcp
+    svc_DEV_001_5432_tcp([postgres:5432/tcp])
+    sys_DEV_001 --> svc_DEV_001_5432_tcp
+    svc_DEV_001_8080_tcp([http:8080/tcp])
+    sys_DEV_001 --> svc_DEV_001_8080_tcp
+    svc_DEV_001_16634_tcp([http2:16634/tcp])
+    sys_DEV_001 --> svc_DEV_001_16634_tcp
+    svc_DEV_001_16635_tcp([http:16635/tcp])
+    sys_DEV_001 --> svc_DEV_001_16635_tcp
+  end

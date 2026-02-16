@@ -1,0 +1,5 @@
+system_id,hostname,ip,environment,owner,criticality
+SYS-001,api-prod-01,10.0.1.10,prod,platform,critical
+SYS-002,db-prod-01,10.0.1.11,prod,data,high
+SYS-003,web-stg-01,10.0.2.20,staging,apps,medium
+SYS-004,worker-dev-01,10.0.3.30,dev,apps,low

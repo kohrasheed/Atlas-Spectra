@@ -1,0 +1,2 @@
+system_id,hostname,ip,environment,owner,criticality
+DEV-001,codespace-devcontainer,127.0.0.1,dev,developer,medium

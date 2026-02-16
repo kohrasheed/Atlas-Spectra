@@ -1,0 +1,262 @@
+{
+  "version": "0.2.0",
+  "timestamp": 1771266588455,
+  "nodes": [
+    {
+      "id": "controller",
+      "type": "custom",
+      "position": {
+        "x": 350,
+        "y": 0
+      },
+      "data": {
+        "type": "app-server",
+        "label": "Agent Control Plane",
+        "zone": "Management"
+      },
+      "measured": {
+        "width": 180,
+        "height": 82
+      }
+    },
+    {
+      "id": "1",
+      "type": "custom",
+      "position": {
+        "x": 100,
+        "y": 100
+      },
+      "data": {
+        "type": "web-server",
+        "label": "api-prod-01",
+        "zone": "Internal",
+        "ip": "10.0.1.10",
+        "environment": "prod",
+        "criticality": "critical",
+        "owner": "platform",
+        "system_id": "SYS-001"
+      },
+      "measured": {
+        "width": 150,
+        "height": 82
+      }
+    },
+    {
+      "id": "2",
+      "type": "custom",
+      "position": {
+        "x": 350,
+        "y": 100
+      },
+      "data": {
+        "type": "database",
+        "label": "db-prod-01",
+        "zone": "Internal",
+        "ip": "10.0.1.11",
+        "environment": "prod",
+        "criticality": "high",
+        "owner": "data",
+        "system_id": "SYS-002"
+      },
+      "measured": {
+        "width": 150,
+        "height": 82
+      }
+    },
+    {
+      "id": "3",
+      "type": "custom",
+      "position": {
+        "x": 600,
+        "y": 100
+      },
+      "data": {
+        "type": "web-server",
+        "label": "web-stg-01",
+        "zone": "DMZ",
+        "ip": "10.0.2.20",
+        "environment": "staging",
+        "criticality": "medium",
+        "owner": "apps",
+        "system_id": "SYS-003"
+      },
+      "measured": {
+        "width": 150,
+        "height": 82
+      }
+    },
+    {
+      "id": "4",
+      "type": "custom",
+      "position": {
+        "x": 100,
+        "y": 250
+      },
+      "data": {
+        "type": "app-server",
+        "label": "worker-dev-01",
+        "zone": "Development",
+        "ip": "10.0.3.30",
+        "environment": "dev",
+        "criticality": "low",
+        "owner": "apps",
+        "system_id": "SYS-004"
+      },
+      "measured": {
+        "width": 150,
+        "height": 82
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "econtroller-1",
+      "source": "controller",
+      "target": "1",
+      "label": "SSH:22",
+      "type": "smoothstep",
+      "markerEnd": {
+        "type": "arrowclosed",
+        "width": 20,
+        "height": 20
+      },
+      "style": {
+        "stroke": "#22c55e",
+        "strokeWidth": 2
+      },
+      "data": {
+        "protocol": "TCP",
+        "port": 22,
+        "encryption": "TLS",
+        "sourceLabel": "Agent Control Plane",
+        "targetLabel": "api-prod-01"
+      }
+    },
+    {
+      "id": "econtroller-1-svc1",
+      "source": "controller",
+      "target": "1",
+      "label": "HTTPS:443",
+      "type": "smoothstep",
+      "markerEnd": {
+        "type": "arrowclosed",
+        "width": 20,
+        "height": 20
+      },
+      "style": {
+        "stroke": "#22c55e",
+        "strokeWidth": 1.5
+      },
+      "data": {
+        "protocol": "TCP",
+        "port": 443,
+        "encryption": "TLS",
+        "sourceLabel": "Agent Control Plane",
+        "targetLabel": "api-prod-01"
+      }
+    },
+    {
+      "id": "econtroller-2",
+      "source": "controller",
+      "target": "2",
+      "label": "SSH:22",
+      "type": "smoothstep",
+      "markerEnd": {
+        "type": "arrowclosed",
+        "width": 20,
+        "height": 20
+      },
+      "style": {
+        "stroke": "#22c55e",
+        "strokeWidth": 2
+      },
+      "data": {
+        "protocol": "TCP",
+        "port": 22,
+        "encryption": "TLS",
+        "sourceLabel": "Agent Control Plane",
+        "targetLabel": "db-prod-01"
+      }
+    },
+    {
+      "id": "econtroller-2-svc1",
+      "source": "controller",
+      "target": "2",
+      "label": "POSTGRES:5432",
+      "type": "smoothstep",
+      "markerEnd": {
+        "type": "arrowclosed",
+        "width": 20,
+        "height": 20
+      },
+      "style": {
+        "stroke": "#ef4444",
+        "strokeWidth": 1.5
+      },
+      "data": {
+        "protocol": "TCP",
+        "port": 5432,
+        "encryption": "None",
+        "sourceLabel": "Agent Control Plane",
+        "targetLabel": "db-prod-01"
+      }
+    },
+    {
+      "id": "econtroller-3",
+      "source": "controller",
+      "target": "3",
+      "label": "SSH:22",
+      "type": "smoothstep",
+      "markerEnd": {
+        "type": "arrowclosed",
+        "width": 20,
+        "height": 20
+      },
+      "style": {
+        "stroke": "#22c55e",
+        "strokeWidth": 2
+      },
+      "data": {
+        "protocol": "TCP",
+        "port": 22,
+        "encryption": "TLS",
+        "sourceLabel": "Agent Control Plane",
+        "targetLabel": "web-stg-01"
+      }
+    },
+    {
+      "id": "econtroller-3-svc1",
+      "source": "controller",
+      "target": "3",
+      "label": "HTTP:80",
+      "type": "smoothstep",
+      "markerEnd": {
+        "type": "arrowclosed",
+        "width": 20,
+        "height": 20
+      },
+      "style": {
+        "stroke": "#ef4444",
+        "strokeWidth": 1.5
+      },
+      "data": {
+        "protocol": "TCP",
+        "port": 80,
+        "encryption": "None",
+        "sourceLabel": "Agent Control Plane",
+        "targetLabel": "web-stg-01"
+      }
+    }
+  ],
+  "customComponents": [],
+  "findings": [],
+  "attackPaths": [],
+  "metadata": {
+    "nodeCount": 5,
+    "edgeCount": 6,
+    "theme": "true",
+    "totalSystems": 4,
+    "reachableSystems": 3,
+    "systemsWithOpenServices": 3
+  }
+}
