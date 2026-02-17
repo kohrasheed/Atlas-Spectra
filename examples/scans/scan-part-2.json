@@ -1,10 +1,10 @@
 [
   {
-    "ip": "10.0.2.20",
-    "timestamp": "1736899300",
+    "ip": "127.0.0.1",
     "ports": [
-      {"port": 22, "proto": "tcp", "status": "open", "service": "ssh"},
-      {"port": 80, "proto": "tcp", "status": "open", "service": "http"}
+      {"port": 8080, "proto": "tcp", "status": "open", "service": "http"},
+      {"port": 16634, "proto": "tcp", "status": "open", "service": "http2"},
+      {"port": 16635, "proto": "tcp", "status": "open", "service": "http"}
     ]
   }
 ]

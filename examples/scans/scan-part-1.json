@@ -1,17 +1,10 @@
 [
   {
-    "ip": "10.0.1.10",
-    "timestamp": "1736899200",
+    "ip": "127.0.0.1",
     "ports": [
-      {"port": 22, "proto": "tcp", "status": "open", "service": "ssh"},
-      {"port": 443, "proto": "tcp", "status": "open", "service": "https"}
-    ]
-  },
-  {
-    "ip": "10.0.1.11",
-    "timestamp": "1736899200",
-    "ports": [
-      {"port": 22, "proto": "tcp", "status": "open", "service": "ssh"},
+      {"port": 2000, "proto": "tcp", "status": "open", "service": "ssh"},
+      {"port": 2222, "proto": "tcp", "status": "open", "service": "ssh"},
+      {"port": 4664, "proto": "tcp", "status": "open", "service": "http"},
       {"port": 5432, "proto": "tcp", "status": "open", "service": "postgres"}
     ]
   }
