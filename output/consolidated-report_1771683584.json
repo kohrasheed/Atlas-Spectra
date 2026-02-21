@@ -1,0 +1,57 @@
+{
+  "version": "0.2.0",
+  "timestamp": 1771683584795,
+  "nodes": [
+    {
+      "id": "controller",
+      "type": "custom",
+      "position": {
+        "x": 350,
+        "y": 0
+      },
+      "data": {
+        "type": "app-server",
+        "label": "Agent Control Plane",
+        "zone": "Management"
+      },
+      "measured": {
+        "width": 180,
+        "height": 82
+      }
+    },
+    {
+      "id": "1",
+      "type": "custom",
+      "position": {
+        "x": 100,
+        "y": 100
+      },
+      "data": {
+        "type": "app-server",
+        "label": "codespace-devcontainer",
+        "zone": "Development",
+        "ip": "127.0.0.1",
+        "environment": "dev",
+        "criticality": "medium",
+        "owner": "developer",
+        "system_id": "DEV-001"
+      },
+      "measured": {
+        "width": 150,
+        "height": 82
+      }
+    }
+  ],
+  "edges": [],
+  "customComponents": [],
+  "findings": [],
+  "attackPaths": [],
+  "metadata": {
+    "nodeCount": 2,
+    "edgeCount": 0,
+    "theme": "true",
+    "totalSystems": 1,
+    "reachableSystems": 0,
+    "systemsWithOpenServices": 0
+  }
+}
